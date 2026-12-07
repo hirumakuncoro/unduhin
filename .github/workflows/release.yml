@@ -21,10 +21,15 @@ jobs:
       - name: Fetch engine (python, ffmpeg, yt-dlp)
         run: ./scripts/fetch-engine.sh
 
+      - name: Unit tests
+        run: ./gradlew testDebugUnitTest
+
       - name: Build release APK
         run: ./gradlew assembleRelease
 
-      # apksigner ada di build-tools yang sudah terpasang di runner; pakai versi yang sama dengan project.
+      - name: Install build-tools 36.0.0
+        run: echo "y" | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --install "build-tools;36.0.0"
+
       - name: Sign APK
         uses: r0adkll/sign-android-release@v1
         id: sign
