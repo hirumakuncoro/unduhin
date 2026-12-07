@@ -2,7 +2,7 @@ name: Android Release
 
 on:
   push:
-    tags: ['v*']
+    tags: ['v[0-9]+.[0-9]+.[0-9]+'] # hanya vMAJOR.MINOR.PATCH; tag lain tidak memicu rilis
 
 jobs:
   build:
@@ -21,14 +21,21 @@ jobs:
       - name: Fetch engine (python, ffmpeg, yt-dlp)
         run: ./scripts/fetch-engine.sh
 
+      - name: Install build-tools 36.0.0
+        run: echo "y" | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --install "build-tools;36.0.0"
+
       - name: Unit tests
         run: ./gradlew testDebugUnitTest
 
+      # Versi aplikasi diturunkan dari tag; Gradle menolak format yang salah.
       - name: Build release APK
-        run: ./gradlew assembleRelease
+        run: ./gradlew assembleRelease -PversionName="${GITHUB_REF_NAME#v}"
 
-      - name: Install build-tools 36.0.0
-        run: echo "y" | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --install "build-tools;36.0.0"
+      - name: Verify APK version matches tag
+        run: |
+          out=$("$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging app/build/outputs/apk/release/app-release-unsigned.apk | head -1)
+          echo "$out"
+          echo "$out" | grep -q "versionName='${GITHUB_REF_NAME#v}'" || { echo "versionName APK tidak sama dengan tag"; exit 1; }
 
       - name: Sign APK
         uses: r0adkll/sign-android-release@v1
