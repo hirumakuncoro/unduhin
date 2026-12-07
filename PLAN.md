@@ -96,7 +96,7 @@ Ini fitur penting. Situs sering berubah, jadi yt-dlp yang lama cepat rusak.
 - [ ] Auto-update opsional (default: tanya dulu).
 - Perhatian: update hanya mengganti skrip Python. Update python/ffmpeg butuh rilis app baru, jadi jarang terjadi.
 
-### Fase 5 — Fitur "bukan cuma unduh" (opsional, urut prioritas)
+### Fase 5 — DITUNDA (keputusan: tetap KISS)
 Kerjakan satu per satu setelah v1 stabil. Jangan dikerjakan bersamaan dengan Fase 0–4.
 1. [ ] Playlist: pilih item mana saja yang diunduh.
 2. [ ] Metadata dan cover art ke file audio (`--embed-metadata --embed-thumbnail`).
