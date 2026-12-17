@@ -15,9 +15,11 @@ Bila unduhan tiba-tiba gagal, buka Pengaturan lalu tekan "Cek pembaruan". Itu me
 ## Build
 
 ```sh
-./scripts/fetch-engine.sh        # ambil python/ffmpeg/yt-dlp arm64 (tidak di-commit)
+./scripts/fetch-engine.sh        # ambil python/ffmpeg arm64 dan yt-dlp resmi terbaru
 ./gradlew testDebugUnitTest assembleDebug
 ```
+
+APK baru membundel yt-dlp stabil terbaru yang tersedia saat proses build. Pengguna baru langsung mendapat versi tersebut; pembaruan runtime tetap tersedia untuk versi yang dirilis setelah APK dibuat.
 
 Butuh JDK 21 dan Android SDK (platform 37.2).
 
